@@ -21,7 +21,7 @@ MovementPlay datapack is required to play animations. There are 2 basic ways to 
 
 An ongoing animation can be stopped by giving the ``stop`` tag, and ended by setting the scoreboard to 0. You can also adjust the speed of the animation by changing the ``speed`` scoreboard. The default value is 2 (normal speed) and can be set to 0 (0.25), 1 (0.5), 3 (2) and 4 (4).
 
-# Delete
+# Deleting animations
 To delete an animation, use the ``/trigger delete set <Animation ID>`` command or select this option from the menu. **A deleted animation cannot be restored**. Due to the limitations of Minecraft commands, if you have recorded a lot of long animations, deletion may take a while. Using the ``/trigger delete set -1`` command or selecting delete all from the menu will irreversibly delete all existing animations.
 
 # Transferring animations
