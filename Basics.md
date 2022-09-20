@@ -1,3 +1,4 @@
+# Recording an animation
 To record an animation, use the ``/trigger record`` command or enter the menu using ``/trigger menu`` and select ``Record.`` After typing the command, you should receive a settings book and a second one, alloowing you to set the name of the animation.
 
 
@@ -11,5 +12,4 @@ recording has started.
 
 To stop recording, type ``/trigger record`` again or use the carrot on a stick.
 
-# test
-asd
+# Deleting an animation
