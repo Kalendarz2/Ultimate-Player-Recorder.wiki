@@ -1,3 +1,5 @@
+All the basic features of this datapack.
+
 # Recording an animation
 To record an animation, use the ``/trigger record`` command or enter the menu using ``/trigger menu`` and select ``Record.`` After typing the command, you should receive a settings book and a second one, alloowing you to set the name of the animation.
 
@@ -12,4 +14,12 @@ recording has started.
 
 To stop recording, type ``/trigger record`` again or use the carrot on a stick.
 
-# Deleting an animation
+# Performing an animtion
+MovementPlay datapack is required to play animations. There are 2 basic ways to perform an animation on the selected entity.
+1. by giving it an item containing the animation data. To get one, use the ``/trigger item set <Animation ID>`` command or select this option from the menu. After throwing the item on the entity, it should start performing the animation.
+2. By setting the ``animation`` scoreboard to match the id of your animation. You can see a list of all animation id's in the menu.
+
+An ongoing animation can be stopped by giving the ``stop`` tag, and ended by setting the scoreboard to 0. You can also adjust the speed of the animation by changing the ``speed`` scoreboard. The default value is 2 (normal speed) and can be set to 0 (0.25), 1 (0.5), 3 (2) and 4 (4).
+
+# Delete
+To delete an animation, use the ``/trigger delete set <Animation ID>`` command or select this option from the menu. **A deleted animation cannot be restored**. Due to the limitations of Minecraft commands, if you have recorded a lot of long animations, deletion may take a while. Using the ``/trigger delete set -1`` command or selecting delete all from the menu will irreversibly delete all existing animations.
