@@ -26,14 +26,3 @@ To delete an animation, use the ``/trigger delete set <Animation ID>`` command o
 
 # Transferring animations
 You can transfer your animations between Minecraft worlds using Import function. Get an item containing the animation with the command ``/trigger item set <Animation ID>`` and save it in the custom quickbars tab. Then, while holding the item in your hand, use the ``/trigger import`` command to add it to the list of animations available in your other world.
-
-# Animation settings
-Once you start recording, you will receive a settings book that allows you to customize the parameters and events that will be recorded.
-
-<img src="https://user-images.githubusercontent.com/46579611/191364219-da33bae8-5f60-46d9-9444-837813b32fbf.png" width=50%>
-
-### Loop animation
-If true, the animation will loop until it is disabled. If you want to make a properly looped animation, you should stop the recording in the same position where the recording started, or modify it in the editor.
-
-### Relative position
-If true, the animation will be played relative to the entity's initial position. This means that the animation can be played at a different location than it was recorded. This option allows you to play the same animation without overlapping on several entities at the same time.
