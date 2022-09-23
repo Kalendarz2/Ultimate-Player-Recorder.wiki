@@ -53,3 +53,7 @@ Animation frames are saved only by using the carrot on the stick. (W.I.P.)
 
 ### Reverse animation
 The animation will be played backwards. It will be recorded normally and will show up in the editor like a regular animation, but playing it back will start reading the frames from the last one.
+
+## Custom events
+Custom events can be executed during recording by using a carrot on a stick. 
+
