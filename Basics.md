@@ -25,7 +25,7 @@ An ongoing animation can be stopped by giving the ``stop`` tag, and ended by set
 To delete an animation, use the ``/trigger delete set <Animation ID>`` command or select this option from the menu. **A deleted animation cannot be restored**. Due to the limitations of Minecraft commands, if you have recorded a lot of long animations, deletion may take a while. Using the ``/trigger delete set -1`` command or selecting delete all from the menu will irreversibly delete all existing animations.
 
 # Transferring animations
-You can transfer your animations between Minecraft worlds using Import function. Get an item containing the animation with the command ``/trigger item set <Animation ID>`` and save it in the custom quickbars tab. Then, while holding the item in your hand, use the ``/trigger import`` command to add it to the list of animations available in your other world.
+You can transfer your animations between Minecraft worlds using Import function. Get an item containing the animation with the command ``/trigger item set <Animation ID>`` and save it in the custom hotbars tab. Then, while holding the item in your hand, use the ``/trigger import`` command to add it to the list of animations available in your other world.
 
 # Animation settings
 Once you start recording, you will receive a settings book that allows you to customize the parameters and events that will be recorded. The changes you make to the settings reset when you finish recording. To save them, select ``Save to defaults`` option.
@@ -48,11 +48,24 @@ _Loop from start enabled_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <img src="https://user-images.githubusercontent.com/46579611/192027441-fb111ae3-82b2-4336-ab82-df3cce593312.gif" width=35%> <img src="https://user-images.githubusercontent.com/46579611/192027869-df1a796c-28bb-4a88-a026-6855133232e7.gif" width=35%>
 
 ### Manual frames
-Animation frames are saved only by using the carrot on the stick. (W.I.P.)
+Animation frames are saved only by using the carrot on the stick. Any block placed or destroyed within the white outline will be saved. This is a mode designed for building animated structures.
 
+<img src="https://user-images.githubusercontent.com/46579611/192041543-bfd7dcbf-41ef-4f62-bcf8-dd57a461422c.png" width=50%>
+
+### Start trigger
+Choose how to start recording. 
+1. **Book** - recording will begin immediately after signing the book .
+2. **Sync** - when another animation executeas a sync event.
+3. **Move** - when the player makes any movement.
+
+### Tick frequency
+Recording frequency in ticks per second. The higher the value, the more accurate the animation will be, but it will also take up more memory and resources. For animations recording player movement, a value of 10 or 20 is recommended, while lower values should be used for recording blocks and events. Animation playback is always done at 20 tps, so lower values of this setting will speed up the animation. This should be compensated for by the ``playback speed`` setting.
 
 ### Reverse animation
 The animation will be played backwards. It will be recorded normally and will show up in the editor like a regular animation, but playing it back will start reading the frames from the last one.
+
+### Playback speed
+The animation playback speed allows you to speed up or slow down the animation relative to how it was recorded. Values above 2 proportionally increase CPU usage.
 
 ## Custom events
 Custom events can be executed during recording by using a carrot on a stick. 
