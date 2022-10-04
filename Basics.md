@@ -1,4 +1,4 @@
-All the basic features of this datapack.
+All the basic features of this datapack. Everything written here is also available in the in-game option descriptions.
 
 # Recording an animation
 To record an animation, use the ``/trigger record`` command or enter the menu using ``/trigger menu`` and select ``Record.`` After typing the command, you should receive a [settings book](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#animation-settings) and a second one, allowing you to set the name of the animation.
