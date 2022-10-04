@@ -19,12 +19,12 @@ MovementPlay datapack is required to play animations. There are 2 basic ways to 
 1. By giving it an item containing the animation data. To get one, use the ``/trigger item set <Animation ID>`` command or select this option from the menu. After throwing the item on the entity, it should start performing the animation.
 2. By setting the ``animation`` scoreboard to match the id of your animation. You can see a list of all animation id's in the menu.
 
-An ongoing animation can be stopped by giving the ``stop`` tag, and ended by setting the scoreboard to 0. You can also adjust the speed of the animation by changing the ``speed`` scoreboard. The default value is 2 (normal speed) and can be set to 0 (0.25), 1 (0.5), 3 (2) and 4 (4).
+An ongoing animation can be paused by giving the ``stop`` tag, and ended by setting the scoreboard to 0. You can also adjust the [speed](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#playback-speed) of the animation by changing the ``speed`` scoreboard. The default value is 2 (normal speed) and can be set to 0 (0.25), 1 (0.5), 3 (2) and 4 (4).
 
-# Deleting animations
+# Deleting an animation
 To delete an animation, use the ``/trigger delete set <Animation ID>`` command or select this option from the menu. **A deleted animation cannot be restored**. Due to the limitations of Minecraft commands, if you have recorded a lot of long animations, deletion may take a while. Using the ``/trigger delete set -1`` command or selecting delete all from the menu will irreversibly delete all existing animations.
 
-# Transferring animations
+# Transferring an animation
 You can transfer your animations between Minecraft worlds using Import function. Get an item containing the animation with the command ``/trigger item set <Animation ID>`` and save it in the custom hotbars tab. Then, while holding the item in your hand, use the ``/trigger import`` command to add it to the list of animations available in your other world.
 
 # Animation settings
@@ -33,7 +33,7 @@ Once you start recording, you will receive a settings book that allows you to cu
 <img src="https://user-images.githubusercontent.com/46579611/191364219-da33bae8-5f60-46d9-9444-837813b32fbf.png" width=50%>
 
 ### Loop animation
-If true, the animation will loop until it is disabled. If you want to make a properly looped animation, you should stop the recording at the same place where it started, or modify it in the editor.
+If true, the animation will loop until it is disabled. If you want to make a properly looped animation, you should stop the recording at the same place where it started, or modify it in the [editor](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Editor).
 
 ### Relative position
 If true, the animation will be played relative to the entity's initial position. This means that the animation can be played at a different location than it was recorded. This option allows you to play the same animation without overlapping on several entities at the same time.
@@ -62,7 +62,7 @@ Choose how to start recording.
 Recording frequency in ticks per second. The higher the value, the more accurate the animation will be, but it will also take up more memory and resources. For animations recording player movement, a value of 10 or 20 is recommended, while lower values should be used for recording blocks and events. Animation playback is always done at 20 tps, so lower values of this setting will speed up the animation. This should be compensated for by the [playback speed](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#playback-speed) setting.
 
 ### Reverse animation
-The animation will be played backwards. It will be recorded normally and will show up in the editor like a regular animation, but playing it back will start reading the frames from the last one.
+The animation will be played backwards. It will be recorded normally and will show up in the [editor](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Editor) like a regular animation, but playing it back will start reading the frames from the last one.
 
 ### Playback speed
 The animation playback speed allows you to speed up or slow down the animation relative to how it was recorded. Values above 2 proportionally increase CPU usage.
@@ -70,7 +70,7 @@ The animation playback speed allows you to speed up or slow down the animation r
 ## Custom events
 Custom events can be executed during recording by using a carrot on a stick.
 
-1. **Cmd** - Add your own command to the animation. It will be executed as the entity performing the animation and at its position. If the default command present in the command block minecart is removed, it will execute around coordinates ``12587360 1 12587360``
+1. **Cmd** - Add your own command to the animation. It will be executed as the entity performing the animation and at its position. If the default command present in the command block minecart is removed, it will execute around coordinates ``12587360 1 12587360``. It can be used to create function-like [timer commands](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#timer-commands) in the [editor](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Editor).
 2. **Sync** - Allows you to synchronize 2 animations with each other. When the player sets the [start trigger](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#start-trigger) option to ``sync``, recording will start when another animation performs this event. [How to synchronize animations.](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#synchronized-animations)
 3. **Score** - Sets a ``score`` scoreboard value on the entity performing the animation. Can be useful for selecting entities with commands depending on their animation progress.
 4. **Anim** *(only in [editor](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Editor))* - Stops the ongoing animation and performs the selected one if the entity has the specified tag. The first minecart requires an animation id and the second one a tag. If the second minecart is destroyed, the event will not require a tag. It is used to create animation sequences such as [custom pathfinding](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#custom-pathfinding) or [NPC dialogues](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#npc-dialogues)
