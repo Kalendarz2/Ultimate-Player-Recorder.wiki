@@ -1,14 +1,14 @@
 All the basic features of this datapack.
 
 # Recording an animation
-To record an animation, use the ``/trigger record`` command or enter the menu using ``/trigger menu`` and select ``Record.`` After typing the command, you should receive a settings book and a second one, allowing you to set the name of the animation.
+To record an animation, use the ``/trigger record`` command or enter the menu using ``/trigger menu`` and select ``Record.`` After typing the command, you should receive a [settings book](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#animation-settings) and a second one, allowing you to set the name of the animation.
 
 
 <img src="https://user-images.githubusercontent.com/46579611/191353931-197fed07-f3a8-4323-801c-6aabb39e0191.png" width=50%>
 
 
-By default, recording will start when you sign the book. Bossbar indicates the number of frames of an animation, and purple particles mark where the 
-recording has started. ~~You can pause the recording using a carrot on a stick with the name ``Pause``. All changed blocks and summoned entities *(if previously activated in the settings)* detected during the pause will be saved when you continue the recording.~~ (W.I.P.)
+By default, recording will start when you [sign the book](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#start-trigger). Bossbar indicates the number of frames of the animation, and purple particles mark where the 
+recording has started. You can pause the recording using a carrot on a stick with the name ``Pause Recording``. All changed blocks and summoned entities *(if previously activated in the settings)* detected during the pause will be saved when you resume the recording.
 
 <img src="https://user-images.githubusercontent.com/46579611/191354733-a012d273-9e59-47fa-83b9-e8b078b47db6.png" width=50%>
 
@@ -43,23 +43,23 @@ If true, the animation will be played relative to the entity's initial position.
 ### Loop from start
 If true, relative and looping animation will always loop from the initial position. 
 
-_Loop from start enabled_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; _Loop from start disabled_
+_Loop from start enabled_ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; _Loop from start disabled_
 
 <img src="https://user-images.githubusercontent.com/46579611/192027441-fb111ae3-82b2-4336-ab82-df3cce593312.gif" width=35%> <img src="https://user-images.githubusercontent.com/46579611/192027869-df1a796c-28bb-4a88-a026-6855133232e7.gif" width=35%>
 
 ### Manual frames
-Animation frames are saved only by using the carrot on the stick. Any block placed or destroyed within the white outline will be saved. This is a mode designed for building animated structures.
+Animation frames are saved only by using the carrot on the stick. Any block placed or destroyed within the white outline will be saved. This is a mode designed for [building animated structures.](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#animated-structures)
 
 <img src="https://user-images.githubusercontent.com/46579611/192041543-bfd7dcbf-41ef-4f62-bcf8-dd57a461422c.png" width=50%>
 
 ### Start trigger
 Choose how to start recording. 
-1. **Book** - recording will begin immediately after signing the book .
-2. **Sync** - when another animation executeas a sync event.
+1. **Book** - recording will begin immediately after signing the book.
+2. **Sync** - when another animation executeas a [sync event](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#custom-events). [How to synchronize animations.](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#synchronized-animations)
 3. **Move** - when the player makes any movement.
 
 ### Tick frequency
-Recording frequency in ticks per second. The higher the value, the more accurate the animation will be, but it will also take up more memory and resources. For animations recording player movement, a value of 10 or 20 is recommended, while lower values should be used for recording blocks and events. Animation playback is always done at 20 tps, so lower values of this setting will speed up the animation. This should be compensated for by the ``playback speed`` setting.
+Recording frequency in ticks per second. The higher the value, the more accurate the animation will be, but it will also take up more memory and resources. For animations recording player movement, a value of 10 or 20 is recommended, while lower values should be used for recording blocks and events. Animation playback is always done at 20 tps, so lower values of this setting will speed up the animation. This should be compensated for by the [playback speed](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#playback-speed) setting.
 
 ### Reverse animation
 The animation will be played backwards. It will be recorded normally and will show up in the editor like a regular animation, but playing it back will start reading the frames from the last one.
@@ -68,5 +68,9 @@ The animation will be played backwards. It will be recorded normally and will sh
 The animation playback speed allows you to speed up or slow down the animation relative to how it was recorded. Values above 2 proportionally increase CPU usage.
 
 ## Custom events
-Custom events can be executed during recording by using a carrot on a stick. 
+Custom events can be executed during recording by using a carrot on a stick. There are 4 types of events, but only the first 3 can be created during recording.
 
+1. **Cmd** - Add your own command to the animation. It will be executed as the entity performing the animation and at its position. If the default command present in the command block minecart is removed, it will execute around coordinates ``12587360 1 12587360``
+2. **Sync** - Allows you to synchronize 2 animations with each other. When the player sets the [start trigger](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#start-trigger) option to ``sync``, recording will start when another animation performs this event. [How to synchronize animations.](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#synchronized-animations)
+3. **Score** - Sets a ``score`` scoreboard value on the entity performing the animation. Can be useful for selecting entities with commands depending on their animation progress.
+4. **Anim** *(only in [editor](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Editor))* - Stops the ongoing animation and performs the selected one if the entity has the specified tag. The first minecart requires an animation id and the second one a tag. If the second minecart is destroyed, the event will not require a tag. It is used to create animation sequences such as [custom pathfinding](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#custom-pathfinding) or [NPC dialogues](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#npc-dialogues)
