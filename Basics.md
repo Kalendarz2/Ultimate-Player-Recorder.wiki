@@ -68,7 +68,7 @@ The animation will be played backwards. It will be recorded normally and will sh
 The animation playback speed allows you to speed up or slow down the animation relative to how it was recorded. Values above 2 proportionally increase CPU usage.
 
 ## Custom events
-Custom events can be executed during recording by using a carrot on a stick. There are 4 types of events, but only the first 3 can be created during recording.
+Custom events can be executed during recording by using a carrot on a stick.
 
 1. **Cmd** - Add your own command to the animation. It will be executed as the entity performing the animation and at its position. If the default command present in the command block minecart is removed, it will execute around coordinates ``12587360 1 12587360``
 2. **Sync** - Allows you to synchronize 2 animations with each other. When the player sets the [start trigger](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#start-trigger) option to ``sync``, recording will start when another animation performs this event. [How to synchronize animations.](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#synchronized-animations)
