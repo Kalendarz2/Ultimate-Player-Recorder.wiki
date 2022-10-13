@@ -1,4 +1,4 @@
-All the basic features of this datapack. Everything written here is also available in the in-game option descriptions.
+All the basic features of this datapack. Most of the following ducumentation is also available in the in-game option descriptions.
 
 # Recording an animation
 To record an animation, use the ``/trigger record`` command or enter the menu using ``/trigger menu`` and select ``Record.`` After typing the command, you should receive a [settings book](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#animation-settings) and a second one, allowing you to set the name of the animation.
@@ -13,6 +13,9 @@ recording has started. You can pause the recording using a carrot on a stick wit
 <img src="https://user-images.githubusercontent.com/46579611/191354733-a012d273-9e59-47fa-83b9-e8b078b47db6.png" width=50%>
 
 To stop recording, type ``/trigger record`` again or use the carrot on a stick.
+
+## Recording other players and entities
+You are not limited to just recording yourself. You can start recording any entity or player by using a ``record`` scoreboard. A value of 1 will automatically select the available id. To stop recording, set the scoreboard again to any value. Up to 10 entities can be recorded simultaneously. Detecting placed and destroyed blocks extremely affects performance, so it is recommended not to use it excessively. For more information on entity recording, see the [API](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#api) section.
 
 # Performing an animation
 MovementPlay datapack is required to play animations. There are 2 basic ways to perform an animation on the selected entity.
