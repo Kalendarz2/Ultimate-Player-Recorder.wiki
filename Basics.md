@@ -15,7 +15,7 @@ recording has started. You can pause the recording using a carrot on a stick wit
 To stop recording, type ``/trigger record`` again or use the carrot on a stick.
 
 ## Recording other players and entities
-You are not limited to just recording yourself. You can start recording any entity or player by using a ``record`` scoreboard. A value of 1 will automatically select the available id. To stop recording, set the scoreboard again to any value. Up to 10 entities can be recorded simultaneously. Detecting placed and destroyed blocks extremely affects performance, so it is recommended not to use it excessively. For more information on entity recording, see the [API](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#api) section.
+You are not limited to just recording yourself. You can start recording any entity or player by using a ``record`` scoreboard. A value of 1 will automatically select an available id. To stop recording, set the scoreboard again to any value. Up to 10 entities can be recorded simultaneously. Detecting placed and destroyed blocks extremely affects performance, so it is recommended not to use it excessively. For more information on entity recording, see the [API](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Advanced-functions#api) section.
 
 # Performing an animation
 MovementPlay datapack is required to play animations. There are 2 basic ways to perform an animation on the selected entity.
