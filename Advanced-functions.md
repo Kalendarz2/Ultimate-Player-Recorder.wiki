@@ -15,6 +15,9 @@ TBD
 # NPC dialogues
 TBD
 
-# Item storage
-TBD
+# API
+The datapack includes tools for map makers to automatically perform most of the built-in functions and record dynamic animations while playing the map. API can be used to visually record player's movement path in racing maps, create security cameras showing the player in the past, record mobs during battles, save and playback player builds, and much more.
 
+To receive debug info related to API mode, give yourself the ``rc_debug`` tag. After completing a map that uses this feature, do not delete the  ``MovementRecord`` datapack, but use the command ``/function rc:api/enable``. This will disable all trigger commands and notifications, thereby hiding the existence of the datapack from the player.
+
+(W.I.P)
