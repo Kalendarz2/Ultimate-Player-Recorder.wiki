@@ -22,7 +22,7 @@ scoreboard players set <Your entity> animation <ID of your second animation>
 
 <img src="https://user-images.githubusercontent.com/46579611/196029765-e47b26d1-5a5d-443f-89d2-3ac6844441be.png" width=50%>
 
-If you have recorded multiple animation with the same sync event, duplicate this command for each subsequent animation.
+If you have recorded multiple animation with the same sync event, duplicate this command for each subsequent animation. To play your animations, summon an entity for each animation and play only the first one recorded. If you have set everything up correctly, the rest should play automatically.
 
 An example of 2 synchronized animations [(alpha 0.6 teaser)](https://user-images.githubusercontent.com/46579611/196029857-0dc0ec95-77a5-4019-afb2-d506b029ffa8.mp4)
 
