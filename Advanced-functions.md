@@ -53,6 +53,8 @@ scoreboard players set $id rc_id 4
 function rc:api/check_id
 execute if score $id_out rc_id matches 1 run say Id 4 is occupied
 ```
+If you want to include ID's that are being recorded at the time of executing the command, use ``function rc:api/check_id_extended`` instead.
+
 ## Recording an animation
 You can record simultaneously up to 10 players or entities. There are 2 ways to do so using the API. 
 1. By using a ``record`` scoreboard on the entity. A value of 1 will automatically select an available id. To stop recording, set the scoreboard again to any value.
