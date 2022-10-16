@@ -7,9 +7,11 @@ TBD
 Some situations require recording multiple animations at the same time. If you want to create fighting or racing NPCs, animation synchronization comes in handy.
 
 In order to synchronize 2 or more animations, you have to record a regular animation and execute a [sync event](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#custom-events) at the time you want your other animations to begin.
+
 <img src="https://user-images.githubusercontent.com/46579611/196029510-0029a006-d7b0-4a25-bb01-cbe6ac6d3796.png" width=50%>
 
 Then, start recording a new animation and set the [start trigger](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#start-trigger) setting to ``sync``. After signing the book, the recording will not start automatically. [Play your last animation](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#performing-an-animation) on any entity. When it executes a previously recorded sync event, recording of your new animation will begin.
+
 <img src="https://user-images.githubusercontent.com/46579611/196029631-f76079d9-a7cf-4607-bfe1-53f9d8200a20.png" width=50%>
 
 Your animations are now synchronized, however you still need to start them both at the same time. You can do it by using the events section in the editor.
@@ -17,12 +19,12 @@ Open your first animation (the one that executed the sync event) in the editor a
 ```
 scoreboard players set <Your entity> animation <ID of your second animation>
 ```
+
 <img src="https://user-images.githubusercontent.com/46579611/196029765-e47b26d1-5a5d-443f-89d2-3ac6844441be.png" width=50%>
 
 If you have recorded multiple animation with the same sync event, duplicate this command for each subsequent animation.
 
-An example of 2 synchronized animations (alpha 0.6 teaser):
-https://user-images.githubusercontent.com/46579611/196029857-0dc0ec95-77a5-4019-afb2-d506b029ffa8.mp4
+An example of 2 synchronized animations [(alpha 0.6 teaser)](https://user-images.githubusercontent.com/46579611/196029857-0dc0ec95-77a5-4019-afb2-d506b029ffa8.mp4)
 
 
 # Timer commands
