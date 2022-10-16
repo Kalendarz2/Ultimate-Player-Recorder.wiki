@@ -41,7 +41,7 @@ The datapack includes tools for map makers to automatically perform some of the 
 
 To receive debug info related to API mode, give yourself the ``rc_debug`` tag. After completing a map that uses this feature, do not delete the  ``MovementRecord`` datapack, but use the command ``/function rc:api/enable``. This will disable all trigger commands and notifications, thereby hiding the existence of the datapack from the player.
 
-### Check id
+## Check id
 You can check if a given ID is occupied using:
 ```
 scoreboard players set $id rc_id <Your ID>
@@ -53,8 +53,41 @@ scoreboard players set $id rc_id 4
 function rc:api/check_id
 execute if score $id_out rc_id matches 1 run say Id 4 is occupied
 ```
+## Recording an animation
+You can record simultaneously up to 10 players or entities. There are 2 ways to do so using the API. 
+1. By using a ``record`` scoreboard on the entity. A value of 1 will automatically select an available id. To stop recording, set the scoreboard again to any value.
+2. By setting the ``$id rc_id`` fake player value to your id (or 1 to generate automatically) and running a ``function rc:api/record/start`` command as your entity. To stop recording, use ``function rc:api/record/stop``.
 
-### Deleting an animation
+The second option is more reliable and has more functionality. In this method, you can change the animation settings before you start recording by adjusting the ``minecraft:animation RecordAPI`` storage values. All available settings with their default values:
+> {Name:"Missing Name",Loop:0,Relative:0,Beginning:0,Manual:0,Frequency:0,Reverse:0,Speed:2,Position:1,Rotation:1,Item:1,Placed:1,Broken:1,Spawned:1,Sneaking:1}
+
+Detecting placed and destroyed blocks (``Placed``, ``Broken``) extremely affects performance, so it is recommended not to use it excessively. Unspecified settings will be taken from ``minecraft:animation DefaultSettings`` storage.
+
+An example of a looped animation that does not record placed or destroyed blocks:
+
+```
+scoreboard players set $id rc_id 4
+data modify storage minecraft:animation RecordAPI set value {Loop:1,Placed:0,Broken:0}
+execute as @e[type=villager] run function rc:api/record/start
+...
+(After x ticks)
+...
+execute as @e[type=villager] run function rc:api/record/stop
+```
+
+An example of a named animation that records only movement and rotation:
+```
+scoreboard players set $id rc_id 1
+data modify storage minecraft:animation RecordAPI set value {Name:"Walk",Position:1,Rotation:1,Item:0,Placed:0,Broken:0,Spawned:0,Sneaking:0}
+execute as @e[type=armor_stand] run function rc:api/record/start
+...
+(After x ticks)
+...
+execute as @e[type=armor_stand] run function rc:api/record/stop
+```
+You can detect if an entity or player is recording an animation by checking for ``is_recording`` tag. ``function rc:api/record/stop`` returns the ID of the just recorded animation on the fake player ``$id_out rc_id``.
+
+## Deleting an animation
 To delete an animation, use the following commands:
 ```
 scoreboard players set $id rc_id <Your ID>
