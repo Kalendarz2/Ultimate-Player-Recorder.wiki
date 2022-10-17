@@ -55,7 +55,7 @@ execute if score $id_out rc_id matches 1 run say Id 4 is occupied
 ```
 If you want to include ID's that are being recorded at the time of executing the command, use ``function rc:api/check_id_extended`` instead.
 
-## Recording an animation
+## Record animation
 You can record simultaneously up to 10 players or entities. There are 2 ways to do so using the API. 
 1. By using a ``record`` scoreboard on the entity. A value of 1 will automatically select an available id. To stop recording, set the scoreboard again to any value.
 2. By setting the ``$id rc_id`` fake player value to your id (or 1 to generate automatically) and running a ``function rc:api/record/start`` command as your entity. To stop recording, use ``function rc:api/record/stop``.
@@ -89,10 +89,22 @@ execute as @e[type=armor_stand] run function rc:api/record/stop
 ```
 You can detect if an entity or player is recording an animation by checking for ``is_recording`` tag. ``function rc:api/record/stop`` returns the ID of the just recorded animation on the fake player ``$id_out rc_id``.
 
-## Deleting an animation
+## Delete animation
 To delete an animation, use the following commands:
 ```
 scoreboard players set $id rc_id <Your ID>
 function rc:api/delete
 ```
 To remove all available animations, set the ``rc_id`` scoreboard to a negative number.
+## Copy animation
+You can copy an existing animation by using:
+```
+scoreboard players set $id rc_id <Your ID>
+function rc:api/copy
+```
+To paste the copied animation, use: 
+```
+scoreboard players set $id rc_id <Your ID, or "1" for auto>
+function rc:api/paste
+```
+This function will also return the ID on which the animation was pasted, and set it on the fake player ``$id_out rc_id``.
