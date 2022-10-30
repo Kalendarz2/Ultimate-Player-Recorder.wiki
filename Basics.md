@@ -22,7 +22,7 @@ MovementPlay datapack is required to play animations. There are 2 basic ways to 
 1. By giving it an item containing the animation data. To get one, use the ``/trigger item set <Animation ID>`` command or select this option from the menu. After throwing the item on the entity, it should start performing the animation.
 2. By setting the ``animation`` scoreboard to match the id of your animation. You can see a list of all animation id's in the menu.
 
-An ongoing animation can be paused by giving the ``stop`` tag, and ended by setting the scoreboard to 0. You can also adjust the [speed](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#playback-speed) of the animation by changing the ``speed`` scoreboard. The default value is 2 (normal speed) and can be set to 0 (0.25), 1 (0.5), 3 (2) and 4 (4).
+An ongoing animation can be paused by giving the ``stop`` tag, and ended by setting the scoreboard to 0. You can also adjust the [speed](https://github.com/Kalendarz2/Ultimate-Player-Recorder/wiki/Basics#playback-speed) of the animation by changing the ``speed`` scoreboard. The default value is **0** (normal speed) and can be set to **1** (2x), **2** (4x), or **-1** (1/2x), **-2** (1/4x), **-3** (1/10x), **-4** (1/20x), **-5** (1/40x), **-6** (1/80x).
 
 # Deleting an animation
 To delete an animation, use the ``/trigger delete set <Animation ID>`` command or select this option from the menu. **A deleted animation cannot be restored**. Due to the limitations of Minecraft commands, if you have recorded a lot of long animations, deletion may take a while. Using the ``/trigger delete set -1`` command or selecting delete all from the menu will irreversibly delete all existing animations.
