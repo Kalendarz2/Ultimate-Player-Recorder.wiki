@@ -38,6 +38,9 @@ TBD
 # NPC dialogues
 TBD
 
+# Camera paths
+TBD
+
 # API
 The datapack includes tools for map makers to automatically perform some of the built-in functions and record dynamic animations while playing the map. API can be used to record player's movement path in racing maps, create security cameras showing the player in the past, record mobs during battles, save and playback player builds, and much more.
 
@@ -63,7 +66,7 @@ You can record simultaneously up to 10 players or entities. There are 2 ways to 
 2. By setting the ``$id rc_id`` fake player value to your id (or 1 to generate automatically) and running a ``function rc:api/record/start`` command as your entity. To stop recording, use ``function rc:api/record/stop``.
 
 The second option is more reliable and has more functionality. In this method, you can change the animation settings before you start recording by adjusting the ``minecraft:animation RecordAPI`` storage values. All available settings with their default values:
-> {Name:"Missing Name",Loop:0,Relative:0,Beginning:0,Manual:0,Frequency:0,Reverse:0,Speed:0,Position:1,Rotation:1,Item:1,Interpolation:0,Placed:1,Broken:1,Spawned:1,Sneaking:1}
+> {Name:"Missing Name",Loop:0,Relative:0,Beginning:0,Manual:0,Frequency:0,Reverse:0,Speed:0,Interpolation:0,Position:1,Rotation:1,Item:1,Placed:1,Broken:1,Spawned:1,Sneaking:1}
 
 Detecting placed and destroyed blocks (``Placed``, ``Broken``) significantly impacts performance, so it is recommended not to use it excessively. Unspecified settings will be taken from ``minecraft:animation DefaultSettings`` storage.
 
