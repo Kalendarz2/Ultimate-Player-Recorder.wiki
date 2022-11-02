@@ -22,7 +22,9 @@ scoreboard players set <Your entity> animation <ID of your second animation>
 
 <img src="https://user-images.githubusercontent.com/46579611/196029765-e47b26d1-5a5d-443f-89d2-3ac6844441be.png" width=50%>
 
-If you have recorded multiple animation with the same sync event, duplicate this command for each subsequent animation. To play your animations, summon an entity for each animation and play only the first one recorded. If you have set everything up correctly, the rest should play automatically.
+If you have recorded multiple animation with the same sync event, duplicate this command for each subsequent animation. 
+
+To play your animations, summon an entity for each animation and play only the first recorded one. If you have set everything up correctly, the rest should begin automatically.
 
 An example of 2 synchronized animations [(alpha 0.6 teaser)](https://user-images.githubusercontent.com/46579611/196029857-0dc0ec95-77a5-4019-afb2-d506b029ffa8.mp4)
 
@@ -61,9 +63,9 @@ You can record simultaneously up to 10 players or entities. There are 2 ways to 
 2. By setting the ``$id rc_id`` fake player value to your id (or 1 to generate automatically) and running a ``function rc:api/record/start`` command as your entity. To stop recording, use ``function rc:api/record/stop``.
 
 The second option is more reliable and has more functionality. In this method, you can change the animation settings before you start recording by adjusting the ``minecraft:animation RecordAPI`` storage values. All available settings with their default values:
-> {Name:"Missing Name",Loop:0,Relative:0,Beginning:0,Manual:0,Frequency:0,Reverse:0,Speed:2,Position:1,Rotation:1,Item:1,Placed:1,Broken:1,Spawned:1,Sneaking:1}
+> {Name:"Missing Name",Loop:0,Relative:0,Beginning:0,Manual:0,Frequency:0,Reverse:0,Speed:0,Position:1,Rotation:1,Item:1,Interpolation:0,Placed:1,Broken:1,Spawned:1,Sneaking:1}
 
-Detecting placed and destroyed blocks (``Placed``, ``Broken``) extremely affects performance, so it is recommended not to use it excessively. Unspecified settings will be taken from ``minecraft:animation DefaultSettings`` storage.
+Detecting placed and destroyed blocks (``Placed``, ``Broken``) significantly impacts performance, so it is recommended not to use it excessively. Unspecified settings will be taken from ``minecraft:animation DefaultSettings`` storage.
 
 An example of a looped animation that does not record placed or destroyed blocks:
 
